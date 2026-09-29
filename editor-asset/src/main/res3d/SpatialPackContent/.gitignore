@@ -6,8 +6,5 @@
 .Library
 
 #user settings
-UserSettings/EditorSceneSettings.yaml
-UserSettings/EditorUserSettings.yaml
-UserSettings/EditorViewportSettings.yaml
-UserSettings/history.json
+UserSettings/
 

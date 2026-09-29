@@ -1,0 +1,1658 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.0.0.0.alpha.0"
+        string Version = "Spatial Editor V6.0.2-beta.0"
+    }
+    defaultPrim = "Root"
+    doc = "spatial editor 0.1"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+        customData = {
+            float3 euler = (-0, -180, 0)
+        }
+    )
+    float3 xformOp:scale = (1, 1, 1)
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    def Xform "DirectionalLight"
+    {
+        token visibility = "inherited"
+        quatf xformOp:orient = (0.9396926, -0.34202015, 0, 0) (
+            customData = {
+                float3 euler = (-40, 0, 0)
+            }
+        )
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.213, 0.471, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def SpatialComponent "DirectionalLightComponent"
+        {
+            bool castsShadowEnabled = 0
+            uniform token info:id = "DirectionalLightComponent"
+            uint64 info:typeId = 2727022354109603371
+            float intensity = 500
+        }
+    }
+
+    def Xform "environment"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+
+        def "room_shell" (
+            prepend references = @../Assets/environment/room_shell.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (-0.4748116, -0.4895746, 0.49726677)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Floor"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+
+                over "Wall"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "furniture"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+
+        def "coffee_table" (
+            prepend references = @../Assets/furniture/coffee_table.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0) (
+                customData = {
+                    float3 euler = (-90, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (-0.021356434, -0.4893377, 0.1017262)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "media_cabinet" (
+            prepend references = @../Assets/furniture/media_cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.216, 0.2, 0.2)
+            float3 xformOp:translate = (0.010295302, -0.48857442, 0.4234688)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "picture_frame" (
+            prepend references = @../Assets/furniture/picture_frame.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (-0.46663234, -0.30883113, 0.24350545)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "settee" (
+            prepend references = @../Assets/furniture/settee.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (-0.020863175, -0.48925743, -0.11343803)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "side_table" (
+            prepend references = @../Assets/furniture/side_table.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (0.3090071, -0.5037433, -0.0734978)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "chair" (
+            prepend references = @../Assets/furniture/settee.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.5000863, -0.49991366, -0.5000863, -0.49991366) (
+                customData = {
+                    float3 euler = (-89.98022, -90, 0)
+                }
+            )
+            float3 xformOp:scale = (0.086, 0.2, 0.2)
+            float3 xformOp:translate = (0.3235467, -0.4835153, 0.12961721)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "small_table" (
+            prepend references = @../Assets/furniture/small_table.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (-0.37959728, -0.48681712, 0.24723367)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "tv" (
+            prepend references = @../Assets/furniture/tv.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (0.015319454, -0.38583997, 0.4222614)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Plane "screen" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Y"
+                custom double cornerRadius = 0
+                float3[] extent = [(-0.05, 0, -0.05), (0.05, 0, 0.05)]
+                double length = 0.10000000149011612
+                rel material:binding = </Root/furniture/tv/screen/DefaultMaterial> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                double width = 0.10000000149011612
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (10.97415, 16.6275, 6.1660094)
+                float3 xformOp:translate = (-6.7055225e-8, 0.041774035, 0.4697399)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Material "DefaultMaterial" (
+                    customData = {
+                        string blendingMode = "TRANSPARENT"
+                    }
+                )
+                {
+                    token outputs:surface.connect = </Root/furniture/tv/screen/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                    def Shader "DefaultSurfaceShader"
+                    {
+                        uniform token info:id = "UsdPreviewSurface"
+                        color3f inputs:diffuseColor = (1.000001, 1.0000001, 0.9999984) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0
+                        float inputs:opacity.connect = None
+                        token outputs:surface
+                    }
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"isEnabled":true},"packageName":"uk.co.controlz.pico.museum.ecs.screen","type":"ScreenComponent"}]}'
+                }
+            }
+
+            over "_materials"
+            {
+                over "Furniture_TV"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.04666871, 0.06480203, 0.11696957) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+
+        def "wall_shelves" (
+            prepend references = @../Assets/furniture/wall_shelves.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.2, 0.19999999, 0.19999999)
+            float3 xformOp:translate = (-0.45018977, -0.19539003, -0.19620466)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "_materials"
+            {
+                over "Furniture"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.07819477, 0.11443335, 0.22322616) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "exhibits"
+    {
+        def "exhibit_fidget" (
+            prepend references = @../Assets/exhibits/exhibit_fidget.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677) (
+                customData = {
+                    float3 euler = (0, 0, 90)
+                }
+            )
+            float3 xformOp:scale = (0.03, 0.03, 0.03)
+            float3 xformOp:translate = (-0.04948657, -0.39879236, 0.09589329)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-6.3108872e-30, 4.7683716e-7, 2.2351742e-7)
+                    uint64 id = 215
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.954, 1.525, 1.759)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"fidget"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"},{"data":{"degreesPerSecond":720.0,"isEnabled":false},"packageName":"uk.co.controlz.pico.museum.ecs.spin","type":"SpinComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_prime" (
+            prepend references = @../Assets/exhibits/exhibit_prime.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.24299432, -0.24299428, 0.6640434, 0.66404355) (
+                customData = {
+                    float3 euler = (-90, 139.80168, 0)
+                }
+            )
+            float3 xformOp:scale = (0.125, 0.125, 0.125)
+            float3 xformOp:translate = (-0.21315332, -0.4781065, -0.43319666)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0.000665, 0.337)
+                    uint64 id = 216
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.676142, 0.614405, 0.826)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"prime"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_remote" (
+            prepend references = @../Assets/exhibits/exhibit_remote.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.71397626, -0.7001689, 0.0006245282, 0.0009866134) (
+                customData = {
+                    float3 euler = (-86.89638, -68.7583, 71.563)
+                }
+            )
+            float3 xformOp:scale = (0.04, 0.04, 0.04)
+            float3 xformOp:translate = (0.2746309, -0.34925765, 0.054997362)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0, 0.193)
+                    uint64 id = 217
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.82, 0.908, 1.346)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"remote"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_rocket" (
+            prepend references = @../Assets/exhibits/exhibit_rocket.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.001, 0.0009999998, 0.0009999998)
+            float3 xformOp:translate = (0.15270084, -0.29190505, 0.43663964)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "particles"
+            {
+                quatf xformOp:orient = (0.7038453, -0.7103533, 0, 0) (
+                    customData = {
+                        float3 euler = (-87.0896, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 0.99999934, 0.99999934)
+                float3 xformOp:translate = (-0.000076293945, 0.020904541, -93.83209)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "ParticleComponent"
+                {
+                    bool autoplay = 1
+                    uniform token info:id = "ParticleComponent"
+                    uint64 info:typeId = 8238080634362682461
+
+                    def SpatialStruct "main"
+                    {
+                        uint64 info:typeId = 14317711541678688046
+
+                        def SpatialStruct "basic"
+                        {
+                            uint64 info:typeId = 12399279384548294716
+
+                            def SpatialStruct "startColor"
+                            {
+                                uint64 info:typeId = 17307896503958113856
+                                color4f value = (0.7880064, 0.52039367, 0.07563897, 1)
+                            }
+
+                            def SpatialStruct "startSpeed"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 0.2
+                            }
+
+                            def SpatialStruct "lifetime"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 0.1
+                            }
+                        }
+
+                        def SpatialStruct "emission"
+                        {
+                            bool emitting = 0
+                            uint64 info:typeId = 14544117792911128229
+
+                            def SpatialStruct "emissionDuration"
+                            {
+                                uint64 info:typeId = 7312890686305071880
+                                float value = 1
+                            }
+
+                            def SpatialStruct "birthRate"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 100
+                            }
+                        }
+
+                        def SpatialStruct "shape"
+                        {
+                            uint64 info:typeId = 289016186091072331
+                            token shape = "CONE"
+                        }
+
+                        def SpatialStruct "collision"
+                        {
+                            uint64 info:typeId = 1889886362879287278
+
+                            def SpatialStruct "planes0"
+                            {
+                                uint64 info:typeId = 14678668494774271056
+                                float3 normal = (0, 1, 0)
+                                float3 position = (0, 0, 0)
+
+                                def SpatialStruct "dampen"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 0
+                                    token type = "CONSTANT"
+                                    float value = 0
+                                }
+
+                                def SpatialStruct "bounce"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 1
+                                    token type = "CONSTANT"
+                                    float value = 1
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "colorGradient"
+                        {
+                            uint64 info:typeId = 5228354564558978601
+                            bool modifierEnabled = 1
+
+                            def SpatialStruct "color"
+                            {
+                                uint64 info:typeId = 17307896503958113856
+                                token type = "GRADIENT"
+
+                                def SpatialStruct "gradient"
+                                {
+                                    uint64 info:typeId = 16076115332520085486
+
+                                    def SpatialStruct "colorKeys0"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 0
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "colorKeys1"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 1
+                                        float3 value = (0.67058825, 0.105882354, 0.105882354)
+                                    }
+
+                                    def SpatialStruct "alphaKeys0"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 0
+                                        float value = 1
+                                    }
+
+                                    def SpatialStruct "alphaKeys1"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 1
+                                        float value = 1
+                                    }
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "splinePath"
+                        {
+                            uint64 info:typeId = 10037664398847086560
+                            string splineResource = ""
+                        }
+
+                        def SpatialStruct "customMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+
+                        def SpatialStruct "trailCustomMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+                    }
+
+                    def SpatialStruct "sub"
+                    {
+                        uint64 info:typeId = 14317711541678688046
+
+                        def SpatialStruct "collision"
+                        {
+                            uint64 info:typeId = 1889886362879287278
+
+                            def SpatialStruct "planes0"
+                            {
+                                uint64 info:typeId = 14678668494774271056
+                                float3 normal = (0, 1, 0)
+                                float3 position = (0, 0, 0)
+
+                                def SpatialStruct "dampen"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 0
+                                    token type = "CONSTANT"
+                                    float value = 0
+                                }
+
+                                def SpatialStruct "bounce"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 1
+                                    token type = "CONSTANT"
+                                    float value = 1
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "colorGradient"
+                        {
+                            uint64 info:typeId = 5228354564558978601
+
+                            def SpatialStruct "color"
+                            {
+                                uint64 info:typeId = 17307896503958113856
+                                token type = "GRADIENT"
+
+                                def SpatialStruct "gradient"
+                                {
+                                    uint64 info:typeId = 16076115332520085486
+
+                                    def SpatialStruct "colorKeys0"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 0
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "colorKeys1"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 1
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "alphaKeys0"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 0
+                                        float value = 1
+                                    }
+
+                                    def SpatialStruct "alphaKeys1"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 1
+                                        float value = 1
+                                    }
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "splinePath"
+                        {
+                            uint64 info:typeId = 10037664398847086560
+                            string splineResource = ""
+                        }
+
+                        def SpatialStruct "customMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+
+                        def SpatialStruct "trailCustomMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-1.3054714e-19, -0.000021457672, -39.061462)
+                    uint64 id = 218
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (61.441, 37.035, 128.266)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"rocket"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"},{"data":{"acceleration":0.05999999865889549,"departureHeight":1.0,"ignitionSeconds":2.0,"isEnabled":false},"packageName":"uk.co.controlz.pico.museum.ecs.launch","type":"LaunchComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_router" (
+            prepend references = @../Assets/exhibits/exhibit_router.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.06, 0.059999995, 0.059999995)
+            float3 xformOp:translate = (-0.37561956, -0.3475509, 0.24662028)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "particles"
+            {
+                quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0) (
+                    customData = {
+                        float3 euler = (90, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (-0.34730053, 0.0000014305115, 0.2722869)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "ParticleComponent"
+                {
+                    uniform token info:id = "ParticleComponent"
+                    uint64 info:typeId = 8238080634362682461
+
+                    def SpatialStruct "main"
+                    {
+                        uint64 info:typeId = 14317711541678688046
+
+                        def SpatialStruct "basic"
+                        {
+                            uint64 info:typeId = 12399279384548294716
+
+                            def SpatialStruct "startSize"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 0.01
+                            }
+
+                            def SpatialStruct "startSpeed"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 0.1
+                            }
+
+                            def SpatialStruct "lifetime"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 0.5
+                            }
+                        }
+
+                        def SpatialStruct "emission"
+                        {
+                            float burstInterval = 1
+                            bool emitting = 0
+                            uint64 info:typeId = 14544117792911128229
+
+                            def SpatialStruct "birthRate"
+                            {
+                                uint64 info:typeId = 8541522365040381580
+                                float value = 50
+                            }
+
+                            def SpatialStruct "burstCount"
+                            {
+                                uint64 info:typeId = 6167629100218338813
+                                token type = "CONSTANT"
+                                int value = 10
+                            }
+                        }
+
+                        def SpatialStruct "shape"
+                        {
+                            uint64 info:typeId = 289016186091072331
+                            token shape = "CONE"
+                        }
+
+                        def SpatialStruct "collision"
+                        {
+                            uint64 info:typeId = 1889886362879287278
+
+                            def SpatialStruct "planes0"
+                            {
+                                uint64 info:typeId = 14678668494774271056
+                                float3 normal = (0, 1, 0)
+                                float3 position = (0, 0, 0)
+
+                                def SpatialStruct "dampen"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 0
+                                    token type = "CONSTANT"
+                                    float value = 0
+                                }
+
+                                def SpatialStruct "bounce"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 1
+                                    token type = "CONSTANT"
+                                    float value = 1
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "trail"
+                        {
+                            uint64 info:typeId = 12471164977282727546
+                            bool trailEnabled = 0
+                        }
+
+                        def SpatialStruct "colorGradient"
+                        {
+                            uint64 info:typeId = 5228354564558978601
+
+                            def SpatialStruct "color"
+                            {
+                                uint64 info:typeId = 17307896503958113856
+                                token type = "GRADIENT"
+
+                                def SpatialStruct "gradient"
+                                {
+                                    uint64 info:typeId = 16076115332520085486
+
+                                    def SpatialStruct "colorKeys0"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 0
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "colorKeys1"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 1
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "alphaKeys0"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 0
+                                        float value = 1
+                                    }
+
+                                    def SpatialStruct "alphaKeys1"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 1
+                                        float value = 1
+                                    }
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "splinePath"
+                        {
+                            uint64 info:typeId = 10037664398847086560
+                            string splineResource = ""
+                        }
+
+                        def SpatialStruct "customMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+
+                        def SpatialStruct "trailCustomMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+                    }
+
+                    def SpatialStruct "sub"
+                    {
+                        uint64 info:typeId = 14317711541678688046
+
+                        def SpatialStruct "collision"
+                        {
+                            uint64 info:typeId = 1889886362879287278
+
+                            def SpatialStruct "planes0"
+                            {
+                                uint64 info:typeId = 14678668494774271056
+                                float3 normal = (0, 1, 0)
+                                float3 position = (0, 0, 0)
+
+                                def SpatialStruct "dampen"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 0
+                                    token type = "CONSTANT"
+                                    float value = 0
+                                }
+
+                                def SpatialStruct "bounce"
+                                {
+                                    uint64 info:typeId = 7312890686305071880
+                                    float range = 1
+                                    token type = "CONSTANT"
+                                    float value = 1
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "colorGradient"
+                        {
+                            uint64 info:typeId = 5228354564558978601
+
+                            def SpatialStruct "color"
+                            {
+                                uint64 info:typeId = 17307896503958113856
+                                token type = "GRADIENT"
+
+                                def SpatialStruct "gradient"
+                                {
+                                    uint64 info:typeId = 16076115332520085486
+
+                                    def SpatialStruct "colorKeys0"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 0
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "colorKeys1"
+                                    {
+                                        uint64 info:typeId = 13026431045207930091
+                                        float time = 1
+                                        float3 value = (1, 1, 1)
+                                    }
+
+                                    def SpatialStruct "alphaKeys0"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 0
+                                        float value = 1
+                                    }
+
+                                    def SpatialStruct "alphaKeys1"
+                                    {
+                                        uint64 info:typeId = 15367478023624661900
+                                        float time = 1
+                                        float value = 1
+                                    }
+                                }
+                            }
+                        }
+
+                        def SpatialStruct "splinePath"
+                        {
+                            uint64 info:typeId = 10037664398847086560
+                            string splineResource = ""
+                        }
+
+                        def SpatialStruct "customMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+
+                        def SpatialStruct "trailCustomMaterial"
+                        {
+                            uint64 info:typeId = 729712756366259562
+                            rel resource = None
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0, -0.45)
+                    uint64 id = 219
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.061, 1.799, 0.584)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"router"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_quencher" (
+            prepend references = @../Assets/exhibits/exhibit_quencher.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071069, -0.70710665, -3.5527137e-15, 0)
+            float3 xformOp:scale = (0.06, 0.05999998, 0.05999998)
+            float3 xformOp:translate = (-0.44541663, -0.14507517, -0.20389095)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, -2.3841858e-7, 0)
+                    uint64 id = 220
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.044, 0.668, 1.25)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"quencher"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_smartspeaker" (
+            prepend references = @../Assets/exhibits/exhibit_smartspeaker.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.045, 0.045000006, 0.045000006)
+            float3 xformOp:translate = (0.3080155, -0.36747146, -0.07595564)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-4.7683716e-7, 1.1920929e-7, 0)
+                    uint64 id = 221
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.481, 1.62, 1.732)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"smartspeaker"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_scooter" (
+            prepend references = @../Assets/exhibits/exhibit_scooter.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7001885, -0.70018834, 0.09867193, 0.09867185) (
+                customData = {
+                    float3 euler = (-90, 16.042814, 0)
+                }
+            )
+            float3 xformOp:scale = (0.17499986, 0.14999998, 0.175)
+            float3 xformOp:translate = (0.37719378, -0.4030453, -0.42230985)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-0.0044627488, -0.0054018646, 0.0005931556)
+                    uint64 id = 222
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.60018486, 0.635103, 1.0119143)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"scooter"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_smartwatch" (
+            prepend references = @../Assets/exhibits/exhibit_smartwatch.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677) (
+                customData = {
+                    float3 euler = (0, 0, 90)
+                }
+            )
+            float3 xformOp:scale = (0.02, 0.02, 0.02)
+            float3 xformOp:translate = (0.15417722, -0.35590506, -0.049693026)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-0.0000038146973, 0.0000019073486, 0)
+                    uint64 id = 223
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (2.703, 3.192, 2.536)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"smartwatch"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+
+        def "exhibit_vacuum" (
+            prepend references = @../Assets/exhibits/exhibit_vacuum.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677) (
+                customData = {
+                    float3 euler = (0, 0, 90)
+                }
+            )
+            float3 xformOp:scale = (0.074999996, 0.074999996, 0.075)
+            float3 xformOp:translate = (-0.26081216, -0.4703619, 0.3919976)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "AudioDefaultResourceComponent"
+            {
+                uniform token info:id = "AudioDefaultResourceComponent"
+                uint64 info:typeId = 13273208692593526050
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0, 0)
+                    uint64 id = 224
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1.047, 1.15, 1.035)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"exhibitId":"vacuum"},"packageName":"uk.co.controlz.pico.museum.ecs","type":"ExhibitComponent"},{"data":{"aimedDegrees":2.0,"arrivalDistance":0.019999999552965164,"bumpCount":2,"bumpDistance":0.05000000074505806,"bumpSpeed":0.05000000074505806,"facesWaypoint":false,"forwardYawOffset":0.0,"isEnabled":false,"moveSpeed":0.05000000074505806,"pathId":"1","pauseSeconds":0.0,"turnSpeed":120.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"PatrolComponent"}]}'
+            }
+
+            def SpatialComponent "HoverEffectComponent"
+            {
+                uniform token info:id = "HoverEffectComponent"
+                uint64 info:typeId = 11382530251509434734
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "ObjectAudioComponent"
+            {
+                token attenuationMode = "ATTENUATION_MODE_INVERSE_SQUARE"
+                uniform token info:id = "ObjectAudioComponent"
+                uint64 info:typeId = 9930785020720329922
+                float radius = 0.25
+            }
+        }
+    }
+
+    def Xform "waypoints"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+
+        def Xform "vacuum"
+        {
+            def Xform "waypoint0"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (-0.12684587, -0.48808774, 0.14834078)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"","order":0,"pathId":"1","pauseSeconds":0.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+            }
+
+            def Xform "waypoint1"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (-0.4531665, -0.48808774, -0.03252023)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"order":1,"pathId":"1"},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+            }
+
+            def Xform "waypoint2"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (-0.23278864, -0.48808774, -0.15923068)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"","order":2,"pathId":"1","pauseSeconds":0.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+            }
+        }
+    }
+
+    def SpatialCustomComponent "SpatialCustomComponent"
+    {
+        uniform token info:id = "SpatialCustomComponent"
+        string jsonPayload = '{"components":[]}'
+    }
+}
+

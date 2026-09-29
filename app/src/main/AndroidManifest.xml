@@ -26,7 +26,7 @@
             <!-- Planar DefaultWindowContainer Configuration -->
 
             <!-- The unique name/id of a WindowContainer -->
-            <meta-data android:name="pico.spatial.windowcontainer.id" android:value="YourPlanarWindowContainer"/>
+            <meta-data android:name="pico.spatial.windowcontainer.id" android:value="SpatialMuseumWindowContainer"/>
 
             <!-- Form/style of the WindowContainer
                 "0": Form.Automatic, a system default setting, set to Form.Planar currently (default)
@@ -40,7 +40,7 @@
             <!-- Default size of the WindowContainer
                  "[width]x[height]", uses dp as the unit unless specified otherwise
              -->
-            <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="880x600" />
+            <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="1280x704" />
 
             <!-- Unit of default size for the WindowContainer
                  "dp" — uses density-independent pixels (default)
@@ -55,7 +55,7 @@
              -->
             <meta-data
                 android:name="pico.spatial.windowcontainer.resizetype"
-                android:value="1" />
+                android:value="2" />
 
             <!-- Resize restriction of the WindowContainer
                 "0": ContainerResizeRestriction.NonUniformResizable, the WindowContainer can be resized freely along any axis (default)

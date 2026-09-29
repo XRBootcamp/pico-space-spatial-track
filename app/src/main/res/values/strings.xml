@@ -1,7 +1,90 @@
 <resources>
-    <string name="app_name">PlanarWindowContainer</string>
-    <string name="homepage_title">Planar WindowContainer</string>
-    <string name="homepage_body_definition">The Planar WindowContainer is a clean, lightweight spatial container optimized for primarily 2D content with optional light 3D elements. It is ideal for:</string>
-    <string name="homepage_body_use_case_1">Low-interaction, low-complexity visual content</string>
-    <string name="homepage_body_use_case_2">Static or decorative models, simple animations</string>
+    <string name="app_name">Spatial Museum</string>
+
+    <!-- Home page -->
+    <string name="homepage_title">The Museum of the Early 21st Century</string>
+    <string name="homepage_description">A permanent collection of the objects ordinary humans of the 2020s carried, charged, queued for and then discarded. Multiple artifacts, recovered largely intact from landfill, presented here without judgement and with only a little pity.</string>
+    <string name="homepage_button_exit">Exit</string>
+    <string name="homepage_button_enter_gallery">Enter the Gallery</string>
+
+    <!-- Gallery page -->
+    <string name="gallery_title">The Permanent Collection</string>
+    <string name="gallery_subtitle">Select an artifact to read its plaque</string>
+    <string name="gallery_back">Back</string>
+    <string name="gallery_inspect_model">Inspect Model</string>
+    <string name="gallery_enter_room">Enter Room</string>
+
+    <!-- Exhibit volume -->
+    <string name="exhibit_volume_rotate">Rotate automatically</string>
+
+    <!-- Living Room volume -->
+    <string name="living_room_unavailable">Living room unavailable.</string>
+    <string name="living_room_activate">Activate</string>
+    <string name="living_room_deactivate">Deactivate</string>
+    <string name="living_room_close">Close</string>
+
+    <!-- Exhibits -->
+    <string name="exhibit_model_description">3D model of %1$s. Drag to rotate.</string>
+    <string name="exhibit_model_unavailable">3D model unavailable.</string>
+
+    <string name="exhibit_label_prime">A Prime Box</string>
+    <string name="exhibit_plaque_prime">The Instant Gratification Receptacle</string>
+    <string name="exhibit_description_prime">Millions of these cardboard cubes were shipped daily, often containing a single, trivial object surrounded by puffed plastic air.</string>
+
+    <string name="exhibit_label_scooter">A Dockless Electric Scooter</string>
+    <string name="exhibit_plaque_scooter">The Sidewalk Hazard</string>
+    <string name="exhibit_description_scooter">A heavy, two-wheeled transport device that citizens would rent for minutes at a time and routinely abandon in the middle of pedestrian walkways.</string>
+
+    <string name="exhibit_label_gascan">A Plastic Gas Can</string>
+    <string name="exhibit_plaque_gascan">Explosive Liquid Vessel</string>
+    <string name="exhibit_description_gascan">Used to manually transport highly flammable, decomposed dinosaur matter to refuel primitive transport pods.</string>
+
+    <string name="exhibit_label_quencher">A 40oz Quencher Cup</string>
+    <string name="exhibit_plaque_quencher">The Hydration Monolith</string>
+    <string name="exhibit_description_quencher">A heavy, insulated steel chalice that became a widespread status symbol during the \"Emotional Support Water Bottle\" craze of the 2020s.</string>
+
+    <string name="exhibit_label_cryptowallet">A Hardware Crypto Wallet</string>
+    <string name="exhibit_plaque_cryptowallet">The Digital Gold Vault</string>
+    <string name="exhibit_description_cryptowallet">A small USB stick where people stored strings of code they firmly believed would make them billionaires overnight.</string>
+
+    <string name="exhibit_label_qrcode">A QR Code on a Plastic Stand</string>
+    <string name="exhibit_plaque_qrcode">The Ghost Menu</string>
+    <string name="exhibit_description_qrcode">For several years, restaurants stopped providing physical lists of food, forcing patrons to scan this pixelated square to summon a menu on their personal screens.</string>
+
+    <string name="exhibit_label_vacuum">A Robot Vacuum</string>
+    <string name="exhibit_plaque_vacuum">The Blind Dirt Pet</string>
+    <string name="exhibit_description_vacuum">A circular robot that blindly bumped into furniture for hours in a crude attempt to clean the floor.</string>
+
+    <string name="exhibit_label_smartspeaker">A Smart Speaker</string>
+    <string name="exhibit_plaque_smartspeaker">The Eavesdropper</string>
+    <string name="exhibit_description_smartspeaker">Humans intentionally placed these listening devices in their living quarters, mostly to ask for weather reports or set pasta timers.</string>
+
+    <string name="exhibit_label_coffeepod">A Single-Use Coffee Pod</string>
+    <string name="exhibit_plaque_coffeepod">The Caffeine Micro-Plastic Capsule</string>
+    <string name="exhibit_description_coffeepod">A highly inefficient method of brewing a single cup of bitter liquid, generating billions of unrecyclable plastic cups in the process.</string>
+
+    <string name="exhibit_label_fidget">A Tri-Lobed \"Fidget Spinner\"</string>
+    <string name="exhibit_plaque_fidget">The Boredom Centrifuge</string>
+    <string name="exhibit_description_fidget">A weighted three-armed rotor balanced on a ball bearing, which anxious citizens flicked into motion and watched for hours in the belief that occupying their fingers would quiet their minds.</string>
+
+    <string name="exhibit_label_smartwatch">A Smartwatch</string>
+    <string name="exhibit_plaque_smartwatch">The Biological Guilt Monitor</string>
+    <string name="exhibit_description_smartwatch">A wrist-shackle that vibrated constantly to inform its wearer they hadn\'t walked enough steps, slept deeply enough, or breathed correctly that day.</string>
+
+    <string name="exhibit_label_remote">Streaming Service Remote Control</string>
+    <string name="exhibit_plaque_remote">The Infinite Scroll Wand</string>
+    <string name="exhibit_description_remote">A primitive selector featuring colorful, hard-coded buttons for specific entertainment corporations, used to scroll through thousands of titles for hours without the user ever actually selecting one to watch.</string>
+
+    <string name="exhibit_label_doorbell">A Doorbell Camera</string>
+    <string name="exhibit_plaque_doorbell">The Neighborhood Surveillance Orb</string>
+    <string name="exhibit_description_doorbell">A camera attached to the front door, allowing humans to aggressively monitor whether a delivery driver had dropped off their cardboard box.</string>
+
+    <string name="exhibit_label_router">A 5G Wi-Fi Router</string>
+    <string name="exhibit_plaque_router">The Invisible Data Loom</string>
+    <string name="exhibit_description_router">A plastic box resembling an upside-down spider that transmitted early, painfully slow internet waves through the air.</string>
+
+    <string name="exhibit_label_rocket">Saturn V Model Rocket</string>
+    <string name="exhibit_plaque_rocket">The Three-Stage Tantrum</string>
+    <string name="exhibit_description_rocket">Humanity\'s most extravagant way of leaving the planet: burning 2.3 million liters of fuel in minutes to prove a point to the neighbours, then throwing most of the vehicle away.</string>
+
 </resources>

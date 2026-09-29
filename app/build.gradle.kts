@@ -30,7 +30,7 @@ android {
     }
 
     androidResources {
-        noCompress += listOf(".bundle")
+        noCompress += listOf(".bundle", ".glb")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -52,16 +52,16 @@ dependencies {
     implementation(libs.platform)
     implementation(libs.foundation)
     implementation(libs.design)
-    implementation(libs.sense)
-    implementation(libs.tracking)
-    implementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.coil.compose)
     implementation(project(":editor-asset"))
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    debugImplementation(libs.androidx.ui.tooling.preview)
+    debugImplementation(libs.androidx.ui.tooling)
 }
 
 configurations.all {

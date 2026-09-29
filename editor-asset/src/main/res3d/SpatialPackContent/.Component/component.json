@@ -1,3 +1,160 @@
 {
-  "components": []
+  "components": [
+    {
+      "package": "uk.co.controlz.pico.museum.ecs",
+      "name": "ExhibitComponent",
+      "properties": [
+        {
+          "name": "exhibitId",
+          "type": "String",
+          "defaultValue": ""
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.patrol",
+      "name": "PatrolComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "pathId",
+          "type": "String",
+          "defaultValue": ""
+        },
+        {
+          "name": "aimedDegrees",
+          "type": "Float",
+          "defaultValue": 2
+        },
+        {
+          "name": "arrivalDistance",
+          "type": "Float",
+          "defaultValue": 0.02
+        },
+        {
+          "name": "bumpCount",
+          "type": "Int",
+          "defaultValue": 2
+        },
+        {
+          "name": "bumpDistance",
+          "type": "Float",
+          "defaultValue": 0.12
+        },
+        {
+          "name": "bumpSpeed",
+          "type": "Float",
+          "defaultValue": 0.35
+        },
+        {
+          "name": "facesWaypoint",
+          "type": "Boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "moveSpeed",
+          "type": "Float",
+          "defaultValue": 0.6
+        },
+        {
+          "name": "forwardYawOffset",
+          "type": "Float",
+          "defaultValue": 0
+        },
+        {
+          "name": "pauseSeconds",
+          "type": "Float",
+          "defaultValue": 0
+        },
+        {
+          "name": "turnSpeed",
+          "type": "Float",
+          "defaultValue": 120
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.patrol",
+      "name": "WaypointComponent",
+      "properties": [
+        {
+          "name": "audio",
+          "type": "String",
+          "defaultValue": ""
+        },
+        {
+          "name": "order",
+          "type": "Int",
+          "defaultValue": 0
+        },
+        {
+          "name": "pathId",
+          "type": "String",
+          "defaultValue": ""
+        },
+        {
+          "name": "pauseSeconds",
+          "type": "Float",
+          "defaultValue": -1
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.launch",
+      "name": "LaunchComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "ignitionSeconds",
+          "type": "Float",
+          "defaultValue": 2
+        },
+        {
+          "name": "acceleration",
+          "type": "Float",
+          "defaultValue": 0.06
+        },
+        {
+          "name": "departureHeight",
+          "type": "Float",
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.spin",
+      "name": "SpinComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": "false"
+        },
+        {
+          "name": "degreesPerSecond",
+          "type": "Float",
+          "defaultValue": "720.0"
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.screen",
+      "name": "ScreenComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": "true"
+        }
+      ]
+    }
+  ]
 }
