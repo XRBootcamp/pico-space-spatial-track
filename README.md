@@ -37,3 +37,7 @@ to view or change them; they are packed into the app automatically at build time
 
 The [docs](docs/README.md) walk through each part of the app and the PICO features
 it uses.
+
+## Credits
+
+The 3D models, sounds and media made by others are credited in [CREDITS.md](CREDITS.md).
