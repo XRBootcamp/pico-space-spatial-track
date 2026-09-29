@@ -32,3 +32,23 @@ any of these assets.
 |---|---|---|
 | `video/astronaut.mp4` | The video on the Living Room TV | Generated with [Gemini](https://gemini.google.com) |
 | App icon | The launcher icon | Astronaut artwork generated with [Gemini](https://gemini.google.com) |
+
+## VR Museum
+
+### 3D models
+
+| Asset | Used for | Author | Licence |
+|---|---|---|---|
+| [VR exhibition gallery baked](https://sketchfab.com/3d-models/vr-exhibition-gallery-baked-ee6f3b0d9db14b62a1b3aeef04315313) | The museum hall | [ChristyHsu](https://sketchfab.com/ida61xq) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [4ft Extra View Display Case](https://sketchfab.com/3d-models/4ft-extra-view-display-case-15145657c0844f4b895e72e72175c693) | Display cases | [EP](https://sketchfab.com/ExhibitP) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [Don't Push Button](https://sketchfab.com/3d-models/dont-push-button-8d369bf078da4baea2abe89414accb55) | The gravity button | [SAMU](https://sketchfab.com/itzjustsamu) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Exit Door](https://sketchfab.com/3d-models/exit-door-00fdc1969f634045bb9dbbcb80743939) | The exit door | [Amedhh](https://sketchfab.com/Amedhh) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Low-Poly Exit light ceiling sign light](https://sketchfab.com/3d-models/low-poly-exit-light-ceiling-sign-light-ca3070fa6fa240e6838638cb5c002c51) | The exit sign | [Shuckwaffles](https://sketchfab.com/shuckwaffles14) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Astronaut Helmet](https://sketchfab.com/3d-models/astronaut-helmet-391867fd500a48ed855594c34998cf39) | The astronaut's helmet | [Paxsam](https://sketchfab.com/Paxsam) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+### Animation and voice
+
+| Asset | Used for | Made with |
+|---|---|---|
+| Walk, idle, fall, run and push animations | The astronaut | Rigged and animated with [Mixamo](https://www.mixamo.com) |
+| Tour narration (`narrative_*.wav`) | The astronaut's commentary at each exhibit | Voice generated with [ElevenLabs](https://elevenlabs.io) |
