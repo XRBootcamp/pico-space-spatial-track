@@ -45,6 +45,16 @@ internal inline fun <reified T : Component> Entity.findAncestorWithComponent(): 
 internal inline fun <reified T : Component> Entity.findComponentInAncestors(): T? =
     findAncestorWithComponent(T::class.java)?.components?.get(T::class.java)
 
+/** True if this entity is [ancestor] itself, or anywhere below it in the tree. */
+internal fun Entity.isDescendantOf(ancestor: Entity): Boolean {
+    var candidate: Entity? = this
+    while (candidate != null) {
+        if (candidate == ancestor) return true
+        candidate = candidate.getParent()
+    }
+    return false
+}
+
 /** Calls [action] for this entity, then for every child, grandchild and so on. */
 internal fun Entity.forEachDescendant(action: (Entity) -> Unit) {
     action(this)

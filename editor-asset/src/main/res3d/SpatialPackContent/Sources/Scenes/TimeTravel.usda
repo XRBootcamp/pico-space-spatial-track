@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.0.0.0.alpha.0"
+        string Version = "Spatial Editor V6.0.2-beta.0"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    def Material "Occluder" (
+        customData = {
+            bool applyToneMapping = 1
+            string materialType = "SHADER_GRAPH"
+            float opacityThreshold = 0
+            string shaderGraphGuid = "c425acb3-6396-434f-9d62-bc3554591802"
+        }
+    )
+    {
+        token outputs:mtlx:surface.connect = </Root/Occluder/OcclusionSurface.outputs:out>
+        token outputs:spatial:vertex
+        float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+        def Shader "OcclusionSurface"
+        {
+            uniform token info:id = "ND__occlusion_surfaceshader"
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (-72.3559, 100.361115)
+            int ui:nodegraph:node:stackingOrder = 0
+        }
+    }
+}
+

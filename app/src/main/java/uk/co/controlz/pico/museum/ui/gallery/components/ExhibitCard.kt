@@ -44,13 +44,18 @@ private const val IMAGE_CORNER_RADIUS = 8
 private const val LABEL_MAX_LINES = 2
 private const val UNSELECTED_ALPHA = 0.55f
 
-/** One tile in the gallery grid: the exhibit's photo with its name underneath. */
+/**
+ * One tile in an exhibit grid: the exhibit's photo with its name underneath.
+ * [role] tells accessibility services whether it picks one exhibit (radio button, the
+ * gallery) or ticks several (checkbox, the time travel picker).
+ */
 @Composable
 fun ExhibitCard(
     exhibit: Exhibit,
     isSelected: Boolean,
     onSelect: (exhibit: Exhibit) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    role: Role = Role.RadioButton
 ) {
     val context = LocalContext.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -79,7 +84,7 @@ fun ExhibitCard(
                 selected = isSelected,
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
-                role = Role.RadioButton,
+                role = role,
                 onClick = { onSelect(exhibit) },
             )
             .controllerHapticFeedback(interactionSource = interactionSource)

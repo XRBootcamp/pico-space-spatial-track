@@ -9,6 +9,8 @@ the things ordinary people carried, charged, queued for and then threw away.
   and a Living Room scene built in the Spatial Editor
 - [2 – The VR Museum](2-vr.md): a full VR stage with teleporting, an astronaut tour guide,
   and a low-gravity button
+- [3 – Time Travel](3-mr.md): a mixed-reality stage that scans your real room and lets you
+  place exhibits in it, until the astronaut drops by
 
 ## Requirements
 

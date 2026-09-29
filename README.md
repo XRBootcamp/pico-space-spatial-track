@@ -13,6 +13,10 @@ launches, the robot vacuum patrols and the TV plays when you press the remote.
 Then enter the full VR museum hall: teleport between the display cases, follow the
 astronaut tour guide, and press the button you were told not to push.
 
+Or bring the collection home with Time Travel: the headset scans your real room, and you
+stand exhibits on plinths on your floor or straight onto your tables, until the astronaut
+turns up to knock them over.
+
 ## Getting started
 
 You need:

@@ -9,6 +9,8 @@ import com.pico.spatial.core.ecs.resource.AnimationResource
 /** Animation names inside `astronaut.glb`. */
 private const val CLIP_DEATH = "Death"
 private const val CLIP_IDLE = "Idle"
+private const val CLIP_PUSH = "Push"
+private const val CLIP_RUN = "Run"
 private const val CLIP_WALK = "Walk"
 
 /** Stop this far before the end of the fall, so the last pose stays on screen. */
@@ -18,7 +20,14 @@ private const val HOLD_MARGIN_SECONDS = 0.05f
 private const val TRANSITION_SECONDS = 0.3f
 
 /** The animations a patrolling character can play. */
-enum class PatrolClip { FALL, IDLE, WALK }
+enum class PatrolClip { FALL, IDLE, PUSH, RUN, WALK }
+
+/** What to play instead if a model doesn't have this clip. */
+private fun PatrolClip.fallback(): PatrolClip = when (this) {
+    PatrolClip.RUN -> PatrolClip.WALK
+    PatrolClip.PUSH -> PatrolClip.IDLE
+    else -> this
+}
 
 /**
  * Plays [PatrolClip]s on a rigged model. A model can contain several skinned meshes
@@ -41,7 +50,7 @@ class PatrolAnimator private constructor(
             transitionMode = AnimationTransitionMode.CROSSFADE
         )
         val started = rigs.mapNotNull { (rig, clipsForRig) ->
-            val resource = clipsForRig[clip]
+            val resource = clipsForRig[clip] ?: clipsForRig[clip.fallback()]
             if (resource != null && rig.valid) rig.playAnimation(resource, config) else null
         }
         controllers.forEach { controller -> controller.close() }
@@ -98,6 +107,10 @@ class PatrolAnimator private constructor(
             val clips = mutableMapOf(PatrolClip.IDLE to idle, PatrolClip.WALK to walk)
             val fall = byName[CLIP_DEATH]
             if (fall != null) clips[PatrolClip.FALL] = fall
+            val run = byName[CLIP_RUN]
+            if (run != null) clips[PatrolClip.RUN] = run
+            val push = byName[CLIP_PUSH]
+            if (push != null) clips[PatrolClip.PUSH] = push
             return clips
         }
     }

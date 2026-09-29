@@ -13,6 +13,7 @@ private fun HomePagePreview() {
         HomePage(
             onNavToGallery = {},
             onNavToExhibition = {},
+            onNavToTimeTravel = {},
             onExit = {},
             modifier = Modifier.fillMaxSize()
         )

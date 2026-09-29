@@ -21,6 +21,7 @@ import uk.co.controlz.pico.museum.ui.exhibition.STAGE_EXHIBITION_ID
 import uk.co.controlz.pico.museum.ui.gallery.GalleryScreen
 import uk.co.controlz.pico.museum.ui.gallery.WINDOW_CONTAINER_EXHIBIT_VOLUME_ID
 import uk.co.controlz.pico.museum.ui.livingroom.WINDOW_CONTAINER_LIVING_ROOM_ID
+import uk.co.controlz.pico.museum.ui.timetravel.STAGE_TIME_TRAVEL_ID
 import kotlin.system.exitProcess
 
 private const val NAV_ROUTE_HOME = "homepage"
@@ -50,6 +51,7 @@ fun Navigator(modifier: Modifier = Modifier) {
                     navController.navigate(NAV_ROUTE_GALLERY) { launchSingleTop = true }
                 },
                 onNavToExhibition = { openStage(STAGE_EXHIBITION_ID, StageStyle.Full) },
+                onNavToTimeTravel = { openStage(STAGE_TIME_TRAVEL_ID, StageStyle.Mixed) },
                 onExit = {
                     closeGalleryVolumes(spatialNavigator)
                     spatialNavigator.closeWindowContainer()

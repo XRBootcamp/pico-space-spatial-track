@@ -7,6 +7,7 @@
     <string name="homepage_button_exit">Exit</string>
     <string name="homepage_button_enter_gallery">Enter the Gallery</string>
     <string name="homepage_button_enter_exhibition">Enter the Exhibition</string>
+    <string name="homepage_button_time_travel">Time Travel</string>
 
     <!-- Gallery page -->
     <string name="gallery_title">The Permanent Collection</string>
@@ -20,6 +21,16 @@
 
     <!-- Exhibition stage -->
     <string name="exhibition_unavailable">Exhibition unavailable</string>
+
+    <!-- Time Travel stage -->
+    <string name="time_travel_exit">Exit</string>
+    <string name="time_travel_picker_title">The Collection</string>
+    <string name="time_travel_picker_subtitle">Choose an artifact to stand in your room</string>
+    <string name="time_travel_picker_placing">Point at the floor or a table, then pull the trigger or pinch</string>
+    <string name="time_travel_picker_scanning">Scanning your room, look around to find the floor</string>
+    <string name="time_travel_picker_cancel">Cancel</string>
+    <string name="time_travel_picker_leave">Leave the Room</string>
+    <string name="time_travel_unavailable">Room unavailable.</string>
 
     <!-- Living Room volume -->
     <string name="living_room_unavailable">Living room unavailable.</string>

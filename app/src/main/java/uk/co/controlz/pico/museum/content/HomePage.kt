@@ -29,6 +29,7 @@ private const val EXIT_BUTTON_PADDING = 24
 fun HomePage(
     onNavToGallery: () -> Unit,
     onNavToExhibition: () -> Unit,
+    onNavToTimeTravel: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -60,6 +61,9 @@ fun HomePage(
                 }
                 Button(onClick = onNavToExhibition) {
                     Text(text = stringResource(R.string.homepage_button_enter_exhibition))
+                }
+                Button(onClick = onNavToTimeTravel) {
+                    Text(text = stringResource(R.string.homepage_button_time_travel))
                 }
             }
         }
