@@ -52,3 +52,17 @@ any of these assets.
 |---|---|---|
 | Walk, idle, fall, run and push animations | The astronaut | Rigged and animated with [Mixamo](https://www.mixamo.com) |
 | Tour narration (`narrative_*.wav`) | The astronaut's commentary at each exhibit | Voice generated with [ElevenLabs](https://elevenlabs.io) |
+
+## Time Travel
+
+### 3D models
+
+| Asset | Used for | Author | Licence |
+|---|---|---|---|
+| [Natures Garden Plinths](https://sketchfab.com/3d-models/natures-garden-plinths-a95f460dcb264efdb3335187ef35f839) | The marble plinths | [Miner_Threat](https://sketchfab.com/Miner_Threat) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+### Sounds
+
+| Sound | Used for | Author | Licence |
+|---|---|---|---|
+| [f_Synth_Whoosh_21](https://freesound.org/people/cyclonek/sounds/529410/) | The astronaut shoving an exhibit | [cyclonek](https://freesound.org/people/cyclonek/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
