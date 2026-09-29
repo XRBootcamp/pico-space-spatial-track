@@ -74,6 +74,15 @@ class PatrolComponent(
     @JsonField(ignore = true) var phase = PatrolPhase.TURNING
     @JsonField(ignore = true) var waypointIndex = 0
 
+    /** Plays walk/idle/fall animations on a rigged model. Null for models that don't animate. */
+    @JsonField(ignore = true) var animator: PatrolAnimator? = null
+
+    /** Plays each waypoint's audio on arrival. Null when the patrol has no narration. */
+    @JsonField(ignore = true) var narrator: PatrolNarrator? = null
+
+    /** Set when the astronaut is knocked over; the patrol freezes on the fall animation. */
+    @JsonField(ignore = true) var isKnockedDown = false
+
     override fun clone(): PatrolComponent {
         val copy = PatrolComponent(
             isEnabled = isEnabled,
@@ -93,6 +102,7 @@ class PatrolComponent(
         copy.backOffTo = backOffTo
         copy.bumpsLeft = bumpsLeft
         copy.heading = heading
+        copy.isKnockedDown = isKnockedDown
         copy.pauseSecondsLeft = pauseSecondsLeft
         copy.phase = phase
         copy.waypointIndex = waypointIndex

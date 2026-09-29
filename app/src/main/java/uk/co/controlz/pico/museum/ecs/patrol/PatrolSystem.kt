@@ -30,11 +30,16 @@ class PatrolSystem : System() {
     private fun updatePatrol(entity: Entity, context: SceneUpdateContext) {
         val patrol = entity.components[PatrolComponent::class.java] ?: return
         if (!patrol.isEnabled) return
+        if (patrol.isKnockedDown) {
+            patrol.animator?.holdFinalPose()
+            return
+        }
         val transform = entity.components[TransformComponent::class.java] ?: return
 
         // The first frame only works out the path; movement starts on the next frame.
         if (!patrol.isPathResolved) {
             patrol.resolvePath(context.scene, entity, transform.position.y)
+            patrol.animator?.play(PatrolClip.WALK)
             return
         }
 
@@ -175,17 +180,20 @@ class PatrolSystem : System() {
     }
 
     private fun PatrolComponent.pauseAt(target: Waypoint) {
+        narrator?.play(target)
         if (target.pauseSeconds <= 0f) {
             moveToNextWaypoint()
             return
         }
         pauseSecondsLeft = target.pauseSeconds
         phase = PatrolPhase.PAUSING
+        animator?.play(PatrolClip.IDLE)
     }
 
     private fun PatrolComponent.moveToNextWaypoint() {
         waypointIndex = (waypointIndex + 1) % path.size
         phase = PatrolPhase.TURNING
+        animator?.play(PatrolClip.WALK)
     }
 
     // ---- Small helpers ----

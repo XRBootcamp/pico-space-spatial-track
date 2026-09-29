@@ -7,6 +7,8 @@ the things ordinary people carried, charged, queued for and then threw away.
 
 - [1 – Gallery and Living Room](1-gallery.md): a flat gallery window, 3D exhibit volumes,
   and a Living Room scene built in the Spatial Editor
+- [2 – The VR Museum](2-vr.md): a full VR stage with teleporting, an astronaut tour guide,
+  and a low-gravity button
 
 ## Requirements
 
@@ -19,7 +21,7 @@ the things ordinary people carried, charged, queued for and then threw away.
 
 | Folder | What is in it |
 |---|---|
-| `app/src/main/java/.../museum` | The app. `Main.kt` declares every window |
+| `app/src/main/java/.../museum` | The app. `Main.kt` declares every window and stage |
 | `app/src/main/java/.../ecs` | Entity Component System code: custom components and the systems that drive them |
 | `app/src/main/java/.../ui` | The Compose screens, one package per experience |
 | `app/src/main/assets` | 3D models (`.glb`), sounds and video loaded at runtime |

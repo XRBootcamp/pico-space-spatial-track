@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.DefaultWindowContainer
 import com.pico.spatial.ui.foundation.dsl.SpatialAppScope
+import uk.co.controlz.pico.museum.ui.exhibition.addExhibition
 import uk.co.controlz.pico.museum.ui.gallery.addExhibitVolume
 import uk.co.controlz.pico.museum.ui.livingroom.addLivingRoom
 import uk.co.controlz.pico.museum.ui.navigation.Navigator
@@ -25,6 +26,7 @@ fun mainApp(scope: SpatialAppScope) = with(scope) {
     addMainWindow()
     addExhibitVolume()
     addLivingRoom()
+    addExhibition()
 }
 
 /** The flat window with the home page and the gallery. */

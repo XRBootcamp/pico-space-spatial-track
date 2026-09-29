@@ -130,6 +130,131 @@
       ]
     },
     {
+      "package": "uk.co.controlz.pico.museum.ecs.teleport",
+      "name": "TeleportComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": "true"
+        },
+        {
+          "name": "usesRightHand",
+          "type": "Boolean",
+          "defaultValue": "true"
+        },
+        {
+          "name": "cooldownSeconds",
+          "type": "Float",
+          "defaultValue": "0.35"
+        },
+        {
+          "name": "snapDegrees",
+          "type": "Float",
+          "defaultValue": "30.0"
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.teleport",
+      "name": "FloorComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": true
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.exit",
+      "name": "ExitComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": true
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.gravity",
+      "name": "GravityButtonComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "planetGravity",
+          "type": "Float",
+          "defaultValue": -1.62
+        },
+        {
+          "name": "earthGravity",
+          "type": "Float",
+          "defaultValue": -9.81
+        },
+        {
+          "name": "liftSpeed",
+          "type": "Float",
+          "defaultValue": 0.25
+        },
+        {
+          "name": "linearDamping",
+          "type": "Float",
+          "defaultValue": 0.05
+        },
+        {
+          "name": "angularDamping",
+          "type": "Float",
+          "defaultValue": 0.05
+        },
+        {
+          "name": "pressDepth",
+          "type": "Float",
+          "defaultValue": 0.15
+        },
+        {
+          "name": "pressSeconds",
+          "type": "Float",
+          "defaultValue": 0.25
+        }
+      ]
+    },
+    {
+      "package": "uk.co.controlz.pico.museum.ecs.push",
+      "name": "PushComponent",
+      "properties": [
+        {
+          "name": "isEnabled",
+          "type": "Boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "usesRightHand",
+          "type": "Boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "pushSpeed",
+          "type": "Float",
+          "defaultValue": 0.8
+        },
+        {
+          "name": "spinSpeed",
+          "type": "Float",
+          "defaultValue": 0.6
+        },
+        {
+          "name": "cooldownSeconds",
+          "type": "Float",
+          "defaultValue": 0.25
+        }
+      ]
+    },
+    {
       "package": "uk.co.controlz.pico.museum.ecs.spin",
       "name": "SpinComponent",
       "properties": [

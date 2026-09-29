@@ -28,6 +28,7 @@ private const val EXIT_BUTTON_PADDING = 24
 @Composable
 fun HomePage(
     onNavToGallery: () -> Unit,
+    onNavToExhibition: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -56,6 +57,9 @@ fun HomePage(
             Row(horizontalArrangement = Arrangement.spacedBy(BUTTON_SPACING.dp)) {
                 Button(onClick = onNavToGallery) {
                     Text(text = stringResource(R.string.homepage_button_enter_gallery))
+                }
+                Button(onClick = onNavToExhibition) {
+                    Text(text = stringResource(R.string.homepage_button_enter_exhibition))
                 }
             }
         }

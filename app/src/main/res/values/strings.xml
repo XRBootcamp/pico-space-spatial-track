@@ -6,6 +6,7 @@
     <string name="homepage_description">A permanent collection of the objects ordinary humans of the 2020s carried, charged, queued for and then discarded. Multiple artifacts, recovered largely intact from landfill, presented here without judgement and with only a little pity.</string>
     <string name="homepage_button_exit">Exit</string>
     <string name="homepage_button_enter_gallery">Enter the Gallery</string>
+    <string name="homepage_button_enter_exhibition">Enter the Exhibition</string>
 
     <!-- Gallery page -->
     <string name="gallery_title">The Permanent Collection</string>
@@ -16,6 +17,9 @@
 
     <!-- Exhibit volume -->
     <string name="exhibit_volume_rotate">Rotate automatically</string>
+
+    <!-- Exhibition stage -->
+    <string name="exhibition_unavailable">Exhibition unavailable</string>
 
     <!-- Living Room volume -->
     <string name="living_room_unavailable">Living room unavailable.</string>

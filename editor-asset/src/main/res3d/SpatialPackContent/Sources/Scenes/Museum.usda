@@ -1,0 +1,3019 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.0.0.0.alpha.0"
+        string Version = "Spatial Editor V6.0.2-beta.0"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    def Xform "environment"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+
+        def Cube "entrance" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+            rel material:binding = </Root/environment/entrance/DefaultMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.20000000298023224
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 15.026298, 8.52768)
+            float3 xformOp:translate = (11.017883, 1.3750584, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Material "DefaultMaterial" (
+                customData = {
+                    string cullingMode = "BACK"
+                    string materialType = "PHYSICALLY_BASED"
+                }
+            )
+            {
+                token outputs:surface.connect = </Root/environment/entrance/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+                def Shader "DefaultSurfaceShader"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    float inputs:clearcoatRoughness = 0.01
+                    float inputs:clearcoatRoughness.connect = None
+                    color3f inputs:diffuseColor = (0.93010116, 0.81485164, 0.43965533) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:diffuseColor.connect = None
+                    float inputs:diffuseOpacity = 1
+                    color3f inputs:emissiveColor = (0, 0, 0) (
+                        colorSpace = "lin_srgb"
+                    )
+                    color3f inputs:emissiveColor.connect = None
+                    float inputs:emissiveIntensity = 10
+                    float inputs:ior = 1.5
+                    float inputs:ior.connect = None
+                    token outputs:surface
+                }
+            }
+        }
+
+        def "exit" (
+            prepend references = @../Assets/environment/exit.usdz@
+        )
+        {
+            quatf xformOp:orient = (4.371139e-8, 0, 1, 0) (
+                customData = {
+                    float3 euler = (0, 180, 0)
+                }
+            )
+            float3 xformOp:scale = (0.01, 0.01, 0.01)
+            float3 xformOp:translate = (9.331694, -0.3164634, 4.315238)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_001" (
+                    customData = {
+                        string blendingMode = "TRANSPARENT"
+                    }
+                )
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.0000014048222, 0.9999959, 0.0036764923) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        color3f inputs:emissiveColor = (1.0000046, 1.0000001, 0.9999942) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                        float inputs:ior = 1.5
+                        float inputs:ior.connect = None
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-0.000061035156, 168.89194, 32.24597)
+                    uint64 id = 477
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (151.46797, 299.99994, 86.97594)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"isEnabled":true},"packageName":"uk.co.controlz.pico.museum.ecs.exit","type":"ExitComponent"}]}'
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+        }
+
+        def "exit_sign" (
+            prepend references = @../Assets/environment/exit-sign.usdz@
+        )
+        {
+            custom uint PrecomputedLayerMask = 4294967295
+            quatf xformOp:orient = (0.014436304, 0, 0.9998958, 0) (
+                customData = {
+                    float3 euler = (0, 178.34567, 0)
+                }
+            )
+            float3 xformOp:scale = (0.0019844451, 0.0019844451, 0.0019844451)
+            float3 xformOp:translate = (10.778478, 2.5632412, 2.1058896)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "floor"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.1, 0.1, 0.1)
+            float3 xformOp:translate = (0, 0.034434706, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "collider"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "CollisionComponent"
+                {
+                    uniform token info:id = "CollisionComponent"
+                    uint64 info:typeId = 10170138008305910195
+
+                    def SpatialStruct "shapes0"
+                    {
+                        float3 center = (46.719, -0.8, 0)
+                        uint64 id = 478
+                        uint64 info:typeId = 4878244361267076049
+                        bool isConvexMesh = 1
+                        quatf rotation = (1, 0, 0, 0)
+                        float3 size = (131.337, 2, 82)
+                        token type = "BOX"
+
+                        def SpatialStruct "mesh"
+                        {
+                            uint64 info:typeId = 7578755580861454209
+                            uint64 parent_resource_id = 0
+                            uint64 resource_id = 0
+                        }
+                    }
+                }
+
+                def SpatialComponent "BaseInteractableComponent"
+                {
+                    uniform token info:id = "BaseInteractableComponent"
+                    uint64 info:typeId = 16525078428149291770
+                }
+            }
+
+            def SpatialCustomComponent "SpatialCustomComponent"
+            {
+                uniform token info:id = "SpatialCustomComponent"
+                string jsonPayload = '{"components":[{"data":{"isEnabled":true},"packageName":"uk.co.controlz.pico.museum.ecs.teleport","type":"FloorComponent"}]}'
+            }
+        }
+
+        def "museum" (
+            prepend references = @../Assets/environment/museum.usdz@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.01, 0.01, 0.01)
+            float3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_006"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.5711356, 0.5520115, 0.77581626) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = </Root/environment/museum/Materials/Material_006/tex_base.outputs:rgb>
+                        float inputs:diffuseOpacity = 1
+                    }
+
+                    over "tex_base"
+                    {
+                        float4 inputs:fallback = (0.5, 0.5, 0.5, 1)
+                        token inputs:sourceColorSpace = "sRGB"
+                        custom float spatial:AnisotropyLevel = 1
+                        custom int spatial:Col = 1
+                        custom float spatial:CompressionQuality = 0
+                        custom token spatial:CubeMapMode = "Auto"
+                        custom bool spatial:GenerateMipmap = 1
+                        custom token spatial:MaxSize = "MaxSize_2048"
+                        custom token spatial:MipmapFilter = "Mitchell"
+                        custom token spatial:MipmapMode = "Default"
+                        custom token spatial:ResizeFilter = "Mitchell"
+                        custom int spatial:Row = 1
+                        custom token spatial:SourceColorSpace = "srgb_texture"
+                        custom token spatial:TargetColorSpace = "srgb_displayp3"
+                        custom token spatial:TextureFilterMode = "LINEAR_MIPMAP_NEAREST"
+                        custom token spatial:TextureFormat = "RGBA8"
+                        custom token spatial:TextureShape = "Texture2D"
+                        custom token spatial:TextureType = "Default"
+                        custom bool spatial:YFlip = 0
+                    }
+
+                    over "uvset0"
+                    {
+                        token inputs:varname = "st"
+                    }
+                }
+
+                over "Material_004"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.5711356, 0.5520115, 0.77581626) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = </Root/environment/museum/Materials/Material_004/tex_base.outputs:rgb>
+                        float inputs:diffuseOpacity = 1
+                    }
+
+                    over "tex_base"
+                    {
+                        float4 inputs:fallback = (0.5, 0.5, 0.5, 1)
+                        token inputs:sourceColorSpace = "sRGB"
+                        custom float spatial:AnisotropyLevel = 1
+                        custom int spatial:Col = 1
+                        custom float spatial:CompressionQuality = 0
+                        custom token spatial:CubeMapMode = "Auto"
+                        custom bool spatial:GenerateMipmap = 1
+                        custom token spatial:MaxSize = "MaxSize_2048"
+                        custom token spatial:MipmapFilter = "Mitchell"
+                        custom token spatial:MipmapMode = "Default"
+                        custom token spatial:ResizeFilter = "Mitchell"
+                        custom int spatial:Row = 1
+                        custom token spatial:SourceColorSpace = "srgb_texture"
+                        custom token spatial:TargetColorSpace = "srgb_displayp3"
+                        custom token spatial:TextureFilterMode = "LINEAR_MIPMAP_NEAREST"
+                        custom token spatial:TextureFormat = "RGBA8"
+                        custom token spatial:TextureShape = "Texture2D"
+                        custom token spatial:TextureType = "Default"
+                        custom bool spatial:YFlip = 0
+                    }
+
+                    over "uvset0"
+                    {
+                        token inputs:varname = "st"
+                    }
+                }
+
+                over "Material_003"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.5711356, 0.5520115, 0.77581626) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = </Root/environment/museum/Materials/Material_003/tex_base.outputs:rgb>
+                        float inputs:diffuseOpacity = 1
+                    }
+
+                    over "tex_base"
+                    {
+                        float4 inputs:fallback = (0.5, 0.5, 0.5, 1)
+                        token inputs:sourceColorSpace = "sRGB"
+                        custom float spatial:AnisotropyLevel = 1
+                        custom int spatial:Col = 1
+                        custom float spatial:CompressionQuality = 0
+                        custom token spatial:CubeMapMode = "Auto"
+                        custom bool spatial:GenerateMipmap = 1
+                        custom token spatial:MaxSize = "MaxSize_2048"
+                        custom token spatial:MipmapFilter = "Mitchell"
+                        custom token spatial:MipmapMode = "Default"
+                        custom token spatial:ResizeFilter = "Mitchell"
+                        custom int spatial:Row = 1
+                        custom token spatial:SourceColorSpace = "srgb_texture"
+                        custom token spatial:TargetColorSpace = "srgb_displayp3"
+                        custom token spatial:TextureFilterMode = "LINEAR_MIPMAP_NEAREST"
+                        custom token spatial:TextureFormat = "RGBA8"
+                        custom token spatial:TextureShape = "Texture2D"
+                        custom token spatial:TextureType = "Default"
+                        custom bool spatial:YFlip = 0
+                    }
+
+                    over "uvset0"
+                    {
+                        token inputs:varname = "st"
+                    }
+                }
+
+                over "Material"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.116983145, 0.17143734, 0.4793184) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                    }
+                }
+
+                over "light_001" (
+                    customData = {
+                        string blendingMode = "TRANSPARENT"
+                        string materialType = "UNLIT"
+                    }
+                )
+                {
+                    custom token visibility = "inherited"
+
+                    over "pbr_shader"
+                    {
+                        float inputs:opacity = 0
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (464.303, -3.938, -1.0249)
+                    uint64 id = 479
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1270.59, 10, 801.713)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (1100.91, 136.071, -1.0249)
+                    uint64 id = 480
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (10, 300, 831.712)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (-134.461, 136.071, -1.0249)
+                    uint64 id = 481
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (10, 310.781, 801.713)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (464.303, 258.702, -1.0249)
+                    uint64 id = 482
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1270.59, 10, 801.713)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (464.303, 136.071, -402.069)
+                    uint64 id = 483
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1270.59, 300, 10)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes5"
+                {
+                    float3 center = (464.303, 136.071, 398.806)
+                    uint64 id = 484
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1270.59, 300, 10)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "cabinets"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+        token visibility = "inherited"
+
+        def "cabinet_quencher" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                customData = {
+                    float3 euler = (-0, -180, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (1.0257906, 0, -3.5517812)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 485
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 486
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 487
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 488
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 489
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_fidget" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                customData = {
+                    float3 euler = (-0, -180, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (3.7455363, 0, -3.5517814)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 490
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 491
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 492
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 493
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 494
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_prime" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                customData = {
+                    float3 euler = (-0, -180, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (6.273877, 0, -3.5517817)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 495
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 496
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 497
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 498
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 499
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_remote" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0) (
+                customData = {
+                    float3 euler = (0, -90, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (-0.914962, 0, -1.4644196)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26" (
+                    customData = {
+                        string cullingMode = "FRONT"
+                        string materialType = "PHYSICALLY_BASED"
+                    }
+                )
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 500
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 501
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 502
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 503
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 504
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_router" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0) (
+                customData = {
+                    float3 euler = (0, -90, 0)
+                }
+            )
+            float3 xformOp:scale = (0.0049999985, 0.005, 0.0049999985)
+            float3 xformOp:translate = (-0.914962, 0, 1.3817961)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 505
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 506
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 507
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 508
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 509
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_scooter" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                customData = {
+                    float3 euler = (-0, -180, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.00745)
+            float3 xformOp:translate = (3.0264943, 0, 0.26925752)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Box002"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box003"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box004"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box006"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box015"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box016"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box017"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box018"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box019"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box020"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box021"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box022"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7722, 12.044, 4.62613)
+                    uint64 id = 510
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (307.929, 43.803, 140.778)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+        }
+
+        def "cabinet_smartspeaker" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (1.026, 0, 3.541765)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 511
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 512
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 513
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 514
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 515
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_smartwatch" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (3.74554, 0, 3.541765)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 516
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 517
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 518
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 519
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 520
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "cabinet_vacuum" (
+            prepend references = @../Assets/environment/cabinet.usdz@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.005, 0.005, 0.005)
+            float3 xformOp:translate = (6.27388, 0, 3.541765)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "Material_26"
+                {
+                    over "pbr_shader"
+                    {
+                        color3f inputs:diffuseColor = (0.53324616, 0.27468705, 0.0027313305) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:diffuseColor.connect = None
+                        float inputs:diffuseOpacity = 1
+                        float inputs:opacity = 0.1
+                        float inputs:opacity.connect = None
+                    }
+                }
+            }
+
+            over "Meshes"
+            {
+                over "Sketchfab_model"
+                {
+                    over "ce1a971b7b1c4f0c9aacdb67f3a3fc3d_fbx"
+                    {
+                        over "RootNode"
+                        {
+                            over "Rectangle001"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Rectangle002"
+                            {
+                                token visibility = "invisible"
+                                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                float3 xformOp:translate = (9.84029, 47.47456, 1.5121207)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            over "Box007"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box008"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box009"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box010"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box011"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box012"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box013"
+                            {
+                                token visibility = "invisible"
+                            }
+
+                            over "Box014"
+                            {
+                                token visibility = "invisible"
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (24.7721, 14.317, 4.62614)
+                    uint64 id = 521
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 30.703, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes1"
+                {
+                    float3 center = (24.7721, 301.305, 4.62614)
+                    uint64 id = 522
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (283.528, 4.594, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes2"
+                {
+                    float3 center = (170.331, 163.995, 4.62614)
+                    uint64 id = 523
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 262.534, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes3"
+                {
+                    float3 center = (-120.757, 164.94, 4.62614)
+                    uint64 id = 524
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (5, 260.992, 122.965)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+
+                def SpatialStruct "shapes4"
+                {
+                    float3 center = (24.7721, 150, 65.355)
+                    uint64 id = 525
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (293.983, 300, 5)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "exhibits"
+    {
+        token visibility = "inherited"
+
+        def "exhibit_fidget" (
+            prepend references = @../Assets/exhibits/exhibit_fidget.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0.70710677, 0) (
+                customData = {
+                    float3 euler = (0, 90, 0)
+                }
+            )
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (3.6429715, 0.72285825, -3.454264)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0, -0.0000019222498)
+                    uint64 id = 526
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.24771631, 0.99999994, 0.933101)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_prime" (
+            prepend references = @../Assets/exhibits/exhibit_prime.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.75, 0.59999996, 0.74999994)
+            float3 xformOp:translate = (6.118667, 0.5012874, -3.5713868)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 0.000665, 0.291)
+                    uint64 id = 527
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.514, 0.614404, 0.608)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_quencher" (
+            prepend references = @../Assets/exhibits/exhibit_quencher.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0) (
+                customData = {
+                    float3 euler = (270, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (0.5, 0.5, 0.5)
+            float3 xformOp:translate = (0.9145893, 0.82818484, -3.55633)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, -4.7683716e-7, -1.1920929e-7)
+                    uint64 id = 528
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.40468237, 0.40507782, 0.99999994)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_remote" (
+            prepend references = @../Assets/exhibits/exhibit_remote.usdz@
+        )
+        {
+            quatf xformOp:orient = (-0.49999997, 0.5, -0.5, 0.5) (
+                customData = {
+                    float3 euler = (0, 90, -90)
+                }
+            )
+            float3 xformOp:scale = (0.39999998, 0.39999998, 0.39999998)
+            float3 xformOp:translate = (-0.9479644, 0.78351367, -1.3468502)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (1.1920929e-7, 0, 0)
+                    uint64 id = 529
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (1, 0.4064096, 0.18484095)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_router" (
+            prepend references = @../Assets/exhibits/exhibit_router.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.5, 0.5, 0.5)
+            float3 xformOp:translate = (-0.9561254, 0.94186723, 1.562583)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, 2.3841858e-7, -1.1920929e-7)
+                    uint64 id = 530
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.79786026, 0.9808262, 0.99999994)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_scooter" (
+            prepend references = @../Assets/exhibits/exhibit_scooter.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (1, 0.99999994, 0.99999994)
+            float3 xformOp:translate = (2.8195312, 0.6268835, 0.22134647)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-2.3841858e-7, 0, -5.9604645e-8)
+                    uint64 id = 531
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.5912599, 0.62431633, 1)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+        }
+
+        def "exhibit_smartspeaker" (
+            prepend references = @../Assets/exhibits/exhibit_smartspeaker.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+            float3 xformOp:scale = (0.4, 0.4, 0.4)
+            float3 xformOp:translate = (1.1109076, 0.77756387, 3.6192048)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-2.3841858e-7, 9.536743e-7, -1.1920929e-7)
+                    uint64 id = 532
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.7929643, 0.7947558, 0.99999994)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_smartwatch" (
+            prepend references = @../Assets/exhibits/exhibit_smartwatch.usdz@
+        )
+        {
+            quatf xformOp:orient = (-0.49999997, 0.5, -0.5, -0.5) (
+                customData = {
+                    float3 euler = (-90, 90, 0)
+                }
+            )
+            float3 xformOp:scale = (0.2, 0.2, 0.2)
+            float3 xformOp:translate = (3.8648448, 0.75017387, 3.5795262)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (0, -0.0000019073486, 2.3841858e-7)
+                    uint64 id = 533
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.26486033, 0.7318989, 1)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+
+        def "exhibit_vacuum" (
+            prepend references = @../Assets/exhibits/exhibit_vacuum.usdz@
+        )
+        {
+            quatf xformOp:orient = (0.49999997, 0.5, 0.5, 0.5) (
+                customData = {
+                    float3 euler = (-0.000001708, 90, 90)
+                }
+            )
+            float3 xformOp:scale = (0.6, 0.6, 0.6)
+            float3 xformOp:translate = (6.4183383, 0.752126, 3.53587)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def SpatialComponent "CollisionComponent"
+            {
+                uniform token info:id = "CollisionComponent"
+                uint64 info:typeId = 10170138008305910195
+
+                def SpatialStruct "shapes0"
+                {
+                    float3 center = (-1.1920929e-7, -4.7683716e-7, -9.536743e-7)
+                    uint64 id = 534
+                    uint64 info:typeId = 4878244361267076049
+                    bool isConvexMesh = 1
+                    quatf rotation = (1, 0, 0, 0)
+                    float3 size = (0.4548825, 0.99999994, 0.95154685)
+                    token type = "BOX"
+
+                    def SpatialStruct "mesh"
+                    {
+                        uint64 info:typeId = 7578755580861454209
+                        uint64 parent_resource_id = 0
+                        uint64 resource_id = 0
+                    }
+                }
+            }
+
+            def SpatialComponent "BaseInteractableComponent"
+            {
+                uniform token info:id = "BaseInteractableComponent"
+                uint64 info:typeId = 16525078428149291770
+            }
+
+            def SpatialComponent "RigidBodyComponent"
+            {
+                uniform token info:id = "RigidBodyComponent"
+                uint64 info:typeId = 16147621430493327242
+                bool isAffectedByGravity = 0
+                token rigidBodyMode = "KINEMATIC"
+            }
+        }
+    }
+
+    def "rocket" (
+        prepend references = @../Assets/exhibits/exhibit_rocket.usdz@
+    )
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+        quatf xformOp:orient = (0.7071068, -0.7071067, 0, 0)
+        float3 xformOp:scale = (1, 0.99999994, 0.99999994)
+        float3 xformOp:translate = (34.76394, 94.06, 0.14130783)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Xform "waypoints"
+    {
+        custom uint PrecomputedLayerMask = 4294967295
+
+        def Xform "astronaut"
+        {
+            def Xform "waypoint_0"
+            {
+                quatf xformOp:orient = (-0.38268346, 0, 0.9238795, 0) (
+                    customData = {
+                        float3 euler = (0, -135, 0)
+                    }
+                )
+                float3 xformOp:scale = (0.99999994, 1, 0.99999994)
+                float3 xformOp:translate = (8, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"","order":0,"pathId":"2","pauseSeconds":0.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+            }
+
+            def Xform "waypoint_1"
+            {
+                quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                    customData = {
+                        float3 euler = (-0, -180, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (6.1561475, 0.8448944, -2.5729096)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_prime.wav","order":1,"pathId":"2","pauseSeconds":8.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_2"
+            {
+                quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                    customData = {
+                        float3 euler = (-0, -180, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (3.6720114, 0.8448944, -2.5729096)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_fidget.wav","order":2,"pathId":"2","pauseSeconds":12.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_3"
+            {
+                quatf xformOp:orient = (-4.371139e-8, 0, 1, 0) (
+                    customData = {
+                        float3 euler = (-0, -180, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (1.0716097, 0.8448944, -2.5729094)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_quencher.wav","order":3,"pathId":"2","pauseSeconds":10.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_4"
+            {
+                quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0) (
+                    customData = {
+                        float3 euler = (-0, -90, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (0.16914456, 0.8448944, -1.52493)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_remote.wav","order":4,"pathId":"2","pauseSeconds":13.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_5"
+            {
+                quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0) (
+                    customData = {
+                        float3 euler = (-0, -90, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (0.16914481, 0.8448944, 1.4996499)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_router.wav","order":5,"pathId":"2","pauseSeconds":8.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_6"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (1.0716102, 0.8448944, 2.5736914)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_smartspeaker.wav","order":6,"pathId":"2","pauseSeconds":11.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_7"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (3.7253814, 0.8448944, 2.5736911)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_smartwatch.wav","order":7,"pathId":"2","pauseSeconds":11.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+
+            def Xform "waypoint_8"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0) (
+                    customData = {
+                        float3 euler = (0, 0, 0)
+                    }
+                )
+                float3 xformOp:scale = (1, 1, 1)
+                float3 xformOp:translate = (6.2815466, 0.8448944, 2.573691)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def SpatialComponent "AudioDefaultResourceComponent"
+                {
+                    uniform token info:id = "AudioDefaultResourceComponent"
+                    uint64 info:typeId = 13273208692593526050
+                }
+
+                def SpatialCustomComponent "SpatialCustomComponent"
+                {
+                    uniform token info:id = "SpatialCustomComponent"
+                    string jsonPayload = '{"components":[{"data":{"audio":"narrative_vacuum.wav","order":8,"pathId":"2","pauseSeconds":9.0},"packageName":"uk.co.controlz.pico.museum.ecs.patrol","type":"WaypointComponent"}]}'
+                }
+
+                def SpatialComponent "ObjectAudioComponent"
+                {
+                    uniform token info:id = "ObjectAudioComponent"
+                    uint64 info:typeId = 9930785020720329922
+                }
+            }
+        }
+    }
+
+    def "button" (
+        prepend references = @../Assets/environment/button.usdz@
+    )
+    {
+        quatf xformOp:orient = (-3.090862e-8, 0.70710677, 0.70710677, -3.090862e-8) (
+            customData = {
+                float3 euler = (0, -180, 90)
+            }
+        )
+        float3 xformOp:scale = (0.0025, 0.0025, 0.0025)
+        float3 xformOp:translate = (-1.3430613, 1.7782695, 0.16475303)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def SpatialComponent "CollisionComponent"
+        {
+            uniform token info:id = "CollisionComponent"
+            uint64 info:typeId = 10170138008305910195
+
+            def SpatialStruct "shapes0"
+            {
+                float3 center = (-0.000061035156, 16.648367, 0)
+                uint64 id = 535
+                uint64 info:typeId = 4878244361267076049
+                bool isConvexMesh = 1
+                quatf rotation = (1, 0, 0, 0)
+                float3 size = (210.89127, 33.296734, 210.89124)
+                token type = "BOX"
+
+                def SpatialStruct "mesh"
+                {
+                    uint64 info:typeId = 7578755580861454209
+                    uint64 parent_resource_id = 0
+                    uint64 resource_id = 0
+                }
+            }
+        }
+
+        def SpatialCustomComponent "SpatialCustomComponent"
+        {
+            uniform token info:id = "SpatialCustomComponent"
+            string jsonPayload = '{"components":[{"data":{"angularDamping":0.05000000074505806,"earthGravity":-9.8100004196167,"isEnabled":true,"liftSpeed":0.20000000298023224,"linearDamping":0.05000000074505806,"planetGravity":-0.05000000074505806,"pressDepth":0.0,"pressSeconds":0.0},"packageName":"uk.co.controlz.pico.museum.ecs.gravity","type":"GravityButtonComponent"}]}'
+        }
+
+        def SpatialComponent "BaseInteractableComponent"
+        {
+            uniform token info:id = "BaseInteractableComponent"
+            uint64 info:typeId = 16525078428149291770
+        }
+    }
+
+    def SpatialCustomComponent "SpatialCustomComponent"
+    {
+        uniform token info:id = "SpatialCustomComponent"
+        string jsonPayload = '{"components":[{"data":{"cooldownSeconds":0.25,"isEnabled":true,"pushSpeed":2.0,"spinSpeed":0.6000000238418579,"usesRightHand":true},"packageName":"uk.co.controlz.pico.museum.ecs.push","type":"PushComponent"},{"data":{"cooldownSeconds":0.3499999940395355,"isEnabled":true,"snapDegrees":30.0,"usesRightHand":true},"packageName":"uk.co.controlz.pico.museum.ecs.teleport","type":"TeleportComponent"}]}'
+    }
+}
+

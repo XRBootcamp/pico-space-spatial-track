@@ -38,6 +38,13 @@ internal fun <T : Component> Entity.findAncestorWithComponent(componentType: Cla
 internal inline fun <reified T : Component> Entity.findAncestorWithComponent(): Entity? =
     findAncestorWithComponent(T::class.java)
 
+/**
+ * Like [findAncestorWithComponent], but returns the component itself:
+ * `tappedPart.findComponentInAncestors<ExitComponent>()`.
+ */
+internal inline fun <reified T : Component> Entity.findComponentInAncestors(): T? =
+    findAncestorWithComponent(T::class.java)?.components?.get(T::class.java)
+
 /** Calls [action] for this entity, then for every child, grandchild and so on. */
 internal fun Entity.forEachDescendant(action: (Entity) -> Unit) {
     action(this)

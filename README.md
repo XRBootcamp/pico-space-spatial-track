@@ -10,6 +10,9 @@ Browse the collection in a floating gallery window, pull any exhibit out into it
 3D volume, and step into a small Living Room where the exhibits come to life: the rocket
 launches, the robot vacuum patrols and the TV plays when you press the remote.
 
+Then enter the full VR museum hall: teleport between the display cases, follow the
+astronaut tour guide, and press the button you were told not to push.
+
 ## Getting started
 
 You need:

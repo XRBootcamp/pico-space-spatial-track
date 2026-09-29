@@ -12,6 +12,7 @@ private fun HomePagePreview() {
     PicoTheme {
         HomePage(
             onNavToGallery = {},
+            onNavToExhibition = {},
             onExit = {},
             modifier = Modifier.fillMaxSize()
         )
